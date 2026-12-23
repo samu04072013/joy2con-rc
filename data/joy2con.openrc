@@ -1,0 +1,30 @@
+#!/sbin/openrc-run
+# SPDX-License-Identifier: GPL-3.0-or-later
+# OpenRC user service for the joy2con driver.
+#
+# install.sh installs this into ~/.config/rc/init.d/joy2con. By hand:
+#   install -Dm755 data/joy2con.openrc ~/.config/rc/init.d/joy2con
+#   rc-update --user add joy2con default   # start it at every login
+#   rc-service --user joy2con start        # start it now
+
+description="joy2con: Switch 2 Joy-Con driver"
+
+supervisor=supervise-daemon
+command=/usr/bin/joy2con
+command_args="daemon"
+
+# Restart it when it dies, like the systemd unit's Restart=on-failure.
+respawn_delay=2
+respawn_max=0
+
+pidfile="${XDG_RUNTIME_DIR}/joy2con-supervise.pid"
+output_log="${XDG_STATE_HOME:-${HOME}/.local/state}/joy2con/daemon.log"
+error_log="${output_log}"
+
+start_pre() {
+	if [ -z "${XDG_RUNTIME_DIR}" ]; then
+		eerror "XDG_RUNTIME_DIR is unset; OpenRC user services need it"
+		return 1
+	fi
+	mkdir -p "${output_log%/*}"
+}

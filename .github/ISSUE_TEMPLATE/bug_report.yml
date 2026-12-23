@@ -49,5 +49,5 @@ body:
     id: log
     attributes:
       label: Driver log
-      description: Output of `journalctl --user -u joy2con -b --no-pager | tail -n 200`
+      description: Output of `journalctl --user -u joy2con -b --no-pager | tail -n 200` (systemd), or the last 200 lines of `~/.local/state/joy2con/daemon.log` (OpenRC)
       render: text

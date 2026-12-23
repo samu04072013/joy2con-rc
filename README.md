@@ -103,14 +103,25 @@ cd joy2con
 
 The script tells you if it needs anything it can't do itself, such as
 permission to create controllers through `/dev/uhid`. Steam's device rules,
-installed with Steam on most distributions, already grant that.
+installed with Steam on most distributions, already grant that. It sets up a
+systemd user service, or an OpenRC user service on OpenRC systems.
 
 ## Setup
 
 ```sh
 joy2con setup                          # one-time Bluetooth settings; asks for your password
-systemctl --user enable --now joy2con  # start the driver now and at every login
+systemctl --user enable --now joy2con  # systemd: start the driver now and at every login
 joy2con                                # open the app
+```
+
+On OpenRC systems (such as Gentoo) `install.sh` installs an OpenRC user
+service instead:
+
+```sh
+joy2con setup
+rc-update --user add joy2con default   # start the driver at every login
+rc-service --user joy2con start       # start it now
+joy2con
 ```
 
 Then press the small sync button on a Joy-Con's rail. joy2con pairs it,
@@ -137,7 +148,7 @@ To keep the tray icon at login, copy `joy2con-tray.desktop` (in
 |---|---|
 | `joy2con` | Opens the app. Closing the window leaves the driver running. |
 | `joy2con status` | Prints the connected Joy-Cons, their report rates and battery, and which programs use them. |
-| `joy2con daemon [-v]` | Runs the driver in the foreground, normally done by the systemd service. |
+| `joy2con daemon [-v]` | Runs the driver in the foreground, normally done by the user service. |
 | `joy2con setup` | Applies the Bluetooth settings above. |
 
 In the app, "Appear as" switches between one Pro Controller and two separate
@@ -164,8 +175,9 @@ console alone until you choose "Use with this PC" in the app. Pairing with the
 PC may replace the console pairing; attaching the Joy-Con to the console pairs
 it there again.
 
-**Where are the logs?** `journalctl --user -u joy2con`, and the Diagnostics
-page in the app.
+**Where are the logs?** `journalctl --user -u joy2con` on systemd,
+`~/.local/state/joy2con/daemon.log` on OpenRC, and the Diagnostics page in the
+app.
 
 ## How it works
 

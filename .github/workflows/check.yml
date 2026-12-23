@@ -21,6 +21,6 @@ jobs:
       - name: Draw the artwork
         run: python -c "from joy2con import art; [art.lines_svg(s, None, None) and art.fill_svg(s, None) for s in ('left', 'right')]"
       - name: Check shell scripts
-        run: bash -n install.sh joy2con/data/setup-bluetooth.sh
+        run: bash -n install.sh joy2con/data/setup-bluetooth.sh && sh -n data/joy2con.openrc
       - name: Build
         run: python -m build

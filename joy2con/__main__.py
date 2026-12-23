@@ -2,7 +2,7 @@
 """joy2con command line.
 
   joy2con            open the app (window and tray icon)
-  joy2con daemon     run the driver (normally started by systemd --user)
+  joy2con daemon     run the driver (normally started by its user service)
   joy2con setup      one-time Bluetooth configuration (asks for your password)
   joy2con status     print what the driver sees
 """
@@ -20,7 +20,7 @@ def status() -> int:
         s = socket.socket(socket.AF_UNIX)
         s.connect(str(socket_path()))
     except OSError:
-        print("joy2con driver is not running (systemctl --user start joy2con)")
+        print("joy2con driver is not running (start joy2con.service, or run 'joy2con daemon')")
         return 1
     f = s.makefile("rb")
     for line in f:

@@ -157,9 +157,13 @@ class Backend(QObject):
 
     @Slot()
     def startDriver(self) -> None:
-        """Start the daemon: through its systemd user service when installed,
-        otherwise as a detached process of this Python."""
-        if QProcess.execute("systemctl", ["--user", "start", "joy2con.service"]) != 0:
+        """Start the daemon: through its user service (systemd or OpenRC) when
+        installed, otherwise as a detached process of this Python."""
+        if Path("/run/systemd/system").is_dir():
+            started = QProcess.execute("systemctl", ["--user", "start", "joy2con.service"])
+        else:
+            started = QProcess.execute("rc-service", ["--user", "joy2con", "start"])
+        if started != 0:
             QProcess.startDetached(sys.executable, ["-m", "joy2con", "daemon"])
 
     @Slot(str, result="QVariantList")

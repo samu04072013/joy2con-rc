@@ -34,6 +34,12 @@ set_key LE ConnectionLatency 0
 set_key LE ScanIntervalAdvMonitor 160
 set_key LE ScanWindowAdvMonitor 16
 
-systemctl restart bluetooth
+if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null; then
+    systemctl restart bluetooth
+elif command -v rc-service >/dev/null; then
+    rc-service bluetooth restart
+else
+    echo "joy2con: restart Bluetooth to apply these settings" >&2
+fi
 echo "joy2con: Bluetooth configured:"
 grep -nE '^(Experimental|MinConnectionInterval|MaxConnectionInterval|ConnectionLatency|ScanIntervalAdvMonitor|ScanWindowAdvMonitor)\b' "$conf"

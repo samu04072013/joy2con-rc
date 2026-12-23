@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- OpenRC user service support: `install.sh` sets it up on OpenRC systems, and
+  `joy2con setup` restarts Bluetooth with `rc-service`
+
 ## 0.1.0b1 (first beta)
 
 - Pairs Switch 2 Joy-Cons (L and R) over Bluetooth LE and reconnects them on a button press
